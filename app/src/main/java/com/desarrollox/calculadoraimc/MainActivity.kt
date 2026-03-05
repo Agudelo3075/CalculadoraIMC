@@ -77,7 +77,6 @@ fun ImcScreen() {
         snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
             BotonCalcularImc {
-                // ✅ El cálculo ocurre AQUÍ, cuando el usuario presiona
                 val imc = validarDatos(peso, estatura)
                 if (imc == null) {
                     scope.launch {
@@ -200,12 +199,12 @@ fun BotonCalcularImc(onCalcular: () -> Unit) {
 }
 
 fun validarDatos(peso: String, estatura: String): Float? {
-    val p = peso.toFloatOrNull()
-    val e = estatura.toFloatOrNull()
+    val pesoFinal = peso.toFloatOrNull()
+    val estaturaFinal = estatura.toFloatOrNull()
     return when {
-        p == null || e == null -> null
-        p <= 0f || e <= 0f     -> null
-        else                   -> p / (e * e)
+        pesoFinal == null || estaturaFinal == null -> null
+        pesoFinal <= 0f || estaturaFinal <= 0f -> null
+        else -> pesoFinal / (estaturaFinal * estaturaFinal)
     }
 }
 
